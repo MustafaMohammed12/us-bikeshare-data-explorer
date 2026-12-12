@@ -30,6 +30,8 @@ def get_filters():
 
     # get user input for day of week (all, monday, tuesday, ... sunday)
     day = input('ENTER DAY : ').casefold()
+    while day not in ['all', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']:
+        day = input('ENTER DAY monday, tuesday, ... sunday, or all: ').casefold()
 
     print('-'*40)
     return city, month, day
@@ -46,7 +48,7 @@ def load_data(city, month, day):
         df - Pandas DataFrame containing city data filtered by month and day
     """
     #load intended file into data frame
-    df = pd.read_csv('{}.csv'.format(city))
+    df = pd.read_csv(CITY_DATA[city])
 
     #convert columns od Start Time and End Time into date format yyyy-mm-dd
     df['Start Time'] = pd.to_datetime(df['Start Time'])
@@ -66,7 +68,7 @@ def load_data(city, month, day):
         df = df[df['month'] == month]
 
     # extract day from Start Time into new column called month
-    df['day_of_week'] = df['Start Time'].dt.weekday_name
+    df['day_of_week'] = df['Start Time'].dt.day_name()
     # filter by day of week if applicable
     if day != 'all':
         # filter by day of week to create the new dataframe
